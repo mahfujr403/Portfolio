@@ -160,7 +160,7 @@ const Contact = () => {
               <span className="gradient-title">Get In Touch</span>
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Let's collaborate on research projects or discuss opportunities in AI and deep learning
+              Let's collaborate on research publications or discuss opportunities in AI and deep learning
             </p>
           </div>
 
@@ -217,7 +217,7 @@ const Contact = () => {
                     <Textarea
                       id="message"
                       name="message"
-                      placeholder="Tell me about your project or question..."
+                      placeholder="Tell me about your publication or question..."
                       value={formData.message}
                       onChange={handleChange}
                       required

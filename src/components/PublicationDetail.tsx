@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 
-const ResearchModal = ({ project, isOpen, onClose }) => {
+const ResearchModal = ({ publication, isOpen, onClose }) => {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   // Disable scrolling on body when lightbox is open
@@ -25,7 +25,7 @@ const ResearchModal = ({ project, isOpen, onClose }) => {
     };
   }, [selectedPhoto]);
 
-  if (!project) return null;
+  if (!publication) return null;
 
   const handleModalClose = () => {
     setSelectedPhoto(null); // Reset lightbox state
@@ -52,15 +52,15 @@ const ResearchModal = ({ project, isOpen, onClose }) => {
           {/* Header with Banner */}
           <div className="relative h-64 overflow-hidden rounded-t-lg">
             <img
-              src={project.banner}
-              alt={project.title}
+              src={publication.banner}
+              alt={publication.title}
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-6">
               <DialogHeader>
                 <DialogTitle className="text-2xl font-bold text-white leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-                  {project.title}
+                  {publication.title}
                 </DialogTitle>
               </DialogHeader>
             </div>
@@ -71,17 +71,17 @@ const ResearchModal = ({ project, isOpen, onClose }) => {
             {/* Metadata Row */}
             <div className="flex flex-wrap gap-3">
               <Badge variant="default" className="px-3 py-1">
-                {project.status}
+                {publication.status}
               </Badge>
               <Badge variant="secondary" className="px-3 py-1 font-bold leading-tight">
-                {project.publicationType}
+                {publication.publicationType}
               </Badge>
               <Badge variant="outline" className="px-3 py-1">
-                {project.conference}
+                {publication.conference}
               </Badge>
-              {project.presentationDate && (
+              {publication.presentationDate && (
                 <Badge variant="outline" className="px-3 py-1">
-                  📅 {project.presentationDate}
+                  📅 {publication.presentationDate}
                 </Badge>
               )}
             </div>
@@ -92,14 +92,14 @@ const ResearchModal = ({ project, isOpen, onClose }) => {
                 <Book className="text-primary" size={24} />
                 <div className="flex-1">
                   <p className="text-sm font-semibold text-muted-foreground">Published by</p>
-                  <p className="text-lg font-bold">{project.publisher}</p>
+                  <p className="text-lg font-bold">{publication.publisher}</p>
                 </div>
-                {project.doi && (
+                {publication.doi && (
                   <Button
                     variant="outline"
                     size="sm"
                     className="relative bg-gradient-to-r from-primary to-orange-500 text-primary-foreground border border-primary/50 hover:scale-105 hover:brightness-110 hover:shadow-md active:scale-95 active:shadow-sm transition-all duration-300 rounded-md px-4 py-2 text-sm font-semibold group"
-                    onClick={() => window.open(project.doi, '_blank')}
+                    onClick={() => window.open(publication.doi, '_blank')}
                   >
                     <span className="relative z-10 flex items-center gap-2">
                       <ExternalLink size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
@@ -118,7 +118,7 @@ const ResearchModal = ({ project, isOpen, onClose }) => {
                 Abstract
               </h3>
               <p className="text-muted-foreground text-justify leading-relaxed">
-                {project.fullDescription}
+                {publication.fullDescription}
               </p>
             </div>
 
@@ -129,7 +129,7 @@ const ResearchModal = ({ project, isOpen, onClose }) => {
                 Key Contributions & Novelty
               </h3>
               <Card className="p-4 bg-primary/5 border-l-4 border-primary">
-                <p className="text-sm leading-relaxed">{project.novelty}</p>
+                <p className="text-sm leading-relaxed">{publication.novelty}</p>
               </Card>
             </div>
 
@@ -137,7 +137,7 @@ const ResearchModal = ({ project, isOpen, onClose }) => {
             <div className="space-y-2">
               <h3 className="text-lg font-semibold">Technologies Used</h3>
               <div className="flex flex-wrap gap-2">
-                {project.technologies.map((tech, index) => (
+                {publication.technologies.map((tech, index) => (
                   <span
                     key={index}
                     className="px-3 py-1.5 text-sm rounded-md bg-secondary text-foreground border border-border"
@@ -149,19 +149,19 @@ const ResearchModal = ({ project, isOpen, onClose }) => {
             </div>
 
             {/* Authors */}
-            {project.authors && (
+            {publication.authors && (
               <div className="space-y-2">
                 <h3 className="text-lg font-semibold">Authors</h3>
-                <p className="text-muted-foreground">{project.authors.join(", ")}</p>
+                <p className="text-muted-foreground">{publication.authors.join(", ")}</p>
               </div>
             )}
 
             {/* Keywords */}
-            {project.keywords && (
+            {publication.keywords && (
               <div className="space-y-2">
                 <h3 className="text-lg font-semibold">Keywords</h3>
                 <div className="flex flex-wrap gap-2">
-                  {project.keywords.map((keyword, index) => (
+                  {publication.keywords.map((keyword, index) => (
                     <Badge key={index} variant="outline" className="px-3 py-1">
                       {keyword}
                     </Badge>
@@ -171,7 +171,7 @@ const ResearchModal = ({ project, isOpen, onClose }) => {
             )}
 
             {/* Certificate */}
-            {project.certificate && (
+            {publication.certificate && (
               <div className="space-y-2 pt-4">
                 <h3 className="text-lg font-semibold flex items-center gap-2">
                   <Award size={25} className="text-primary" />
@@ -179,17 +179,17 @@ const ResearchModal = ({ project, isOpen, onClose }) => {
                 </h3>
                 <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
                   <img
-                    src={project.certificate}
+                    src={publication.certificate}
                     alt="Certificate"
                     className="w-full h-64 object-cover cursor-pointer hover:scale-105 transition-transform duration-300"
-                    onClick={() => setSelectedPhoto(project.certificate)}
+                    onClick={() => setSelectedPhoto(publication.certificate)}
                   />
                 </Card>
               </div>
             )}
 
             {/* Event Photos */}
-            {project.eventPhotos && project.eventPhotos.length > 0 && (
+            {publication.eventPhotos && publication.eventPhotos.length > 0 && (
               <div className="space-y-2">
                 <h3 className="text-lg font-semibold flex items-center gap-2">
                   <Image size={20} className="text-primary" />
@@ -197,7 +197,7 @@ const ResearchModal = ({ project, isOpen, onClose }) => {
                 </h3>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
 
-                  {project.eventPhotos.map((photoObj, index) => (
+                  {publication.eventPhotos.map((photoObj, index) => (
                     <Card
                       key={index}
                       className="overflow-hidden group cursor-pointer hover:shadow-lg transition-all duration-300"
@@ -222,12 +222,12 @@ const ResearchModal = ({ project, isOpen, onClose }) => {
 
 
             {/* Publisher Banner */}
-            {project.publisherBanner && (
+            {publication.publisherBanner && (
               <div className="space-y-2">
                 <h3 className="text-lg font-semibold">Conference/Journal</h3>
                 <Card className="overflow-hidden">
                   <img
-                    src={project.publisherBanner}
+                    src={publication.publisherBanner}
                     alt="Publisher"
                     className="w-full h-32 object-cover"
                   />

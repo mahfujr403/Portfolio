@@ -2,7 +2,7 @@ import { banners, eventPhoto } from "./images";
 import { certificates } from "./certificates";
 
 
-const projects = [
+const publications = [
     {
         id: 1,
         banner: banners.BIM25,
@@ -167,4 +167,4 @@ const projects = [
     },
 ];
 
-export default projects;
+export default publications;

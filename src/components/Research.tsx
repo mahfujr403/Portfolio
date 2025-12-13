@@ -9,8 +9,8 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import projects from "@/lib/projects.ts";
-import { ResearchModal } from "./ProjectDetail";
+import publications from "@/lib/publications.ts";
+import { ResearchModal } from "./PublicationDetail";
 import ResearchSummary from "./ResearchSummary";
 import ResearchCard from "./ResearchCard";
 
@@ -21,25 +21,25 @@ const Research = () => {
   const [nextPage, setNextPage] = useState(1);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [filterType, setFilterType] = useState<string>("all");
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedPublication, setSelectedPublication] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const itemsPerPage = 3;
 
 
-  // Filter projects based on publicationType
-  const filteredProjects = filterType === "all"
-    ? projects
-    : projects.filter(project => project.publicationType === filterType);
+  // Filter publications based on publicationType
+  const filteredPublications = filterType === "all"
+    ? publications
+    : publications.filter(publication => publication.publicationType === filterType);
 
   // Calculate pagination
-  const totalPages = Math.ceil(filteredProjects.length / itemsPerPage);
+  const totalPages = Math.ceil(filteredPublications.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
-  const currentProjects = filteredProjects.slice(startIndex, endIndex);
+  const currentPublications = filteredPublications.slice(startIndex, endIndex);
 
   const nextStartIndex = (nextPage - 1) * itemsPerPage;
   const nextEndIndex = nextStartIndex + itemsPerPage;
-  const nextProjects = filteredProjects.slice(nextStartIndex, nextEndIndex);
+  const nextPublications = filteredPublications.slice(nextStartIndex, nextEndIndex);
 
 
   // Handle page change
@@ -70,8 +70,8 @@ const Research = () => {
   };
 
   // Handle view details
-  const handleViewDetails = (project) => {
-    setSelectedProject(project);
+  const handleViewDetails = (publication) => {
+    setSelectedPublication(publication);
     setIsModalOpen(true);
   };
 
@@ -121,7 +121,7 @@ const Research = () => {
           {/* Section Header */}
           <div className="text-center space-y-2 animate-fade-in">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold animate-title-reveal text-center">
-              <span className="gradient-title">Research & Projects</span>
+              <span className="gradient-title">Research & Publications</span>
             </h2>
             <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto text-justify">
               Exploring cutting-edge AI research in computer vision, OCR, and
@@ -167,11 +167,11 @@ const Research = () => {
             </ToggleGroup>
           </div>
 
-          {/* Projects Grid */}
+          {/* Publications Grid */}
           <ResearchCard
-            currentProjects={currentProjects}
-            nextProjects={nextProjects}
-            filteredProjects={filteredProjects}
+            currentPublications={currentPublications}
+            nextPublications={nextPublications}
+            filteredPublications={filteredPublications}
             filterType={filterType}
             currentPage={currentPage}
             nextPage={nextPage}
@@ -259,16 +259,16 @@ const Research = () => {
           )}
 
           {/* Results Info */}
-          {filteredProjects.length > 0 && (
+          {filteredPublications.length > 0 && (
           <div className="text-center text-xs sm:text-sm text-muted-foreground mt-4">
-            Showing {startIndex + 1} - {Math.min(endIndex, filteredProjects.length)} of{" "}
-            {filteredProjects.length} {filterType === "all" ? "" : filterType} research projects
+            Showing {startIndex + 1} - {Math.min(endIndex, filteredPublications.length)} of{" "}
+            {filteredPublications.length} {filterType === "all" ? "" : filterType} research publications
           </div> 
           )}
 
           {/* Modal popup*/}
           <ResearchModal
-            project={selectedProject}
+            publication={selectedPublication}
             isOpen={isModalOpen}
             onClose={() => setIsModalOpen(false)}
           />
