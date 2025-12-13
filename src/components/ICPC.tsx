@@ -11,9 +11,9 @@ const ICPCShowcase = () => {
     const [selectedEvent, setSelectedEvent] = useState(null);
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
     const [isImageModalOpen, setIsImageModalOpen] = useState(false);
-    const [isCertificateView, setIsCertificateView] = useState(false);
+    const [isCertificateView, setIsCertificateView] = useState(true);
 
-    const openImageModal = (event, index, isCert = false) => {
+    const openImageModal = (event, index, isCert = true) => {
         setSelectedEvent(event);
         setIsCertificateView(isCert);
         setSelectedImageIndex(index);
@@ -26,21 +26,9 @@ const ICPCShowcase = () => {
             ? selectedEvent.certificate
             : [selectedEvent.certificate];
         const totalCerts = certs.length;
-        const totalImages = selectedEvent.images.length;
-        const totalItems = totalCerts + totalImages;
-
-        const currentIndex = isCertificateView
-            ? selectedImageIndex
-            : totalCerts + selectedImageIndex;
-        const nextIndex = (currentIndex + 1) % totalItems;
-
-        if (nextIndex < totalCerts) {
-            setIsCertificateView(true);
-            setSelectedImageIndex(nextIndex);
-        } else {
-            setIsCertificateView(false);
-            setSelectedImageIndex(nextIndex - totalCerts);
-        }
+        const nextIndex = (selectedImageIndex + 1) % totalCerts;
+        setIsCertificateView(true);
+        setSelectedImageIndex(nextIndex);
     };
 
     const prevImage = () => {
@@ -49,21 +37,9 @@ const ICPCShowcase = () => {
             ? selectedEvent.certificate
             : [selectedEvent.certificate];
         const totalCerts = certs.length;
-        const totalImages = selectedEvent.images.length;
-        const totalItems = totalCerts + totalImages;
-
-        const currentIndex = isCertificateView
-            ? selectedImageIndex
-            : totalCerts + selectedImageIndex;
-        const prevIndex = (currentIndex - 1 + totalItems) % totalItems;
-
-        if (prevIndex < totalCerts) {
-            setIsCertificateView(true);
-            setSelectedImageIndex(prevIndex);
-        } else {
-            setIsCertificateView(false);
-            setSelectedImageIndex(prevIndex - totalCerts);
-        }
+        const prevIndex = (selectedImageIndex - 1 + totalCerts) % totalCerts;
+        setIsCertificateView(true);
+        setSelectedImageIndex(prevIndex);
     };
 
 
@@ -188,22 +164,22 @@ const ICPCShowcase = () => {
 
                                         </div>
 
-                                        {/* Right: Image Gallery */}
-                                        <div className="lg:w-80 space-y-3">
+                                        {/* Right: Certificate Thumbnails */}
+                                        <div className="lg:w-80 space-y-4">
                                             <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
                                                 <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
-                                                Event Gallery
+                                                Certificates
                                             </div>
-                                            <div className="grid grid-cols-2 gap-2">
-                                                {event.images.map((image, imgIndex) => (
+                                            <div className="grid grid-cols-1 gap-2 w-full h-64 overflow-y-auto">
+                                                {(Array.isArray(event.certificate) ? event.certificate : [event.certificate]).map((cert, certIndex) => (
                                                     <div
-                                                        key={imgIndex}
+                                                        key={certIndex}
                                                         className="relative aspect-square rounded-lg overflow-hidden cursor-pointer group/img border border-border hover:border-primary transition-all duration-300 hover:shadow-lg hover:shadow-primary/20"
-                                                        onClick={() => openImageModal(event, imgIndex)}
+                                                        onClick={() => openImageModal(event, certIndex, true)}
                                                     >
                                                         <img
-                                                            src={image}
-                                                            alt={`${event.contest} - Image ${imgIndex + 1}`}
+                                                            src={cert}
+                                                            alt={`${event.contest} - Certificate ${certIndex + 1}`}
                                                             className="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-110"
                                                             loading="lazy"
                                                             onError={(e) => {
@@ -265,38 +241,27 @@ const ICPCShowcase = () => {
                         <>
                             <DialogHeader className="p-4 pb-0 bg-card">
                                 <DialogTitle className="text-foreground text-base sm:text-lg">
-                                    {selectedEvent.contest} - Gallery
+                                    {selectedEvent.contest} - Certificates
                                 </DialogTitle>
                             </DialogHeader>
                             <div className="relative aspect-video bg-card">
                                 <img
                                     src={
-                                        isCertificateView
-                                            ? (Array.isArray(selectedEvent.certificate)
-                                                ? selectedEvent.certificate[selectedImageIndex]
-                                                : selectedEvent.certificate)
-                                            : selectedEvent.images[selectedImageIndex]
+                                        Array.isArray(selectedEvent.certificate)
+                                            ? selectedEvent.certificate[selectedImageIndex]
+                                            : selectedEvent.certificate
                                     }
-                                    alt={
-                                        isCertificateView
-                                            ? `${selectedEvent.contest} - Certificate ${selectedImageIndex + 1}`
-                                            : `${selectedEvent.contest} - Image ${selectedImageIndex + 1}`
-                                    }
+                                    alt={`${selectedEvent.contest} - Certificate ${selectedImageIndex + 1}`}
                                     className="w-full h-full object-contain"
                                 />
 
                                 {/* Image Counter */}
                                 <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-background/90 text-foreground px-4 py-2 rounded-full text-xs sm:text-sm border border-border">
-                                    {isCertificateView
-                                        ? `Certificate ${selectedImageIndex + 1}/${Array.isArray(selectedEvent.certificate)
-                                            ? selectedEvent.certificate.length
-                                            : 1
-                                        }`
-                                        : `Image ${selectedImageIndex + 1}/${selectedEvent.images.length}`}
+                                    {`Certificate ${selectedImageIndex + 1}/${Array.isArray(selectedEvent.certificate) ? selectedEvent.certificate.length : 1}`}
                                 </div>
 
                                 {/* Navigation Buttons */}
-                                {(selectedEvent.images.length > 0 || selectedEvent.certificate) && (
+                                {selectedEvent.certificate && (
                                     <>
                                         <Button
                                             variant="ghost"
