@@ -9,8 +9,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
 
   return {
-    // Use base path from env file, fallback to "/" if not set
-    base: env.VITE_BASE_PATH || "/",
+    // Use base path from env file, fallback to "/portfolio/" for GitHub Pages
+    base: env.VITE_BASE_PATH || "/portfolio/",
     server: {
       host: "::",
       port: 8080,
