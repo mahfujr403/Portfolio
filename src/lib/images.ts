@@ -2,6 +2,7 @@
 import BIM25 from "../assets/banner/BIM25.png"
 import ICDSA25 from "../assets/banner/ICDSA25.png"
 import QPAIN25 from "../assets/banner/QPAIN25.png"
+import ICCIT25 from "../assets/banner/ICCIT_2025.png"
 
 import CertificateRecieve from "../assets/galary/BIM25/BIM25_CertificateRecieve.jpg"
 import Me from "../assets/galary/BIM25/BIM25_Me.jpg"
@@ -23,4 +24,5 @@ export const banners = {
   BIM25,
   ICDSA25,
   QPAIN25,
+  ICCIT25,
 };
